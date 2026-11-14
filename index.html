@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Умная Теплица — Мой первый 3D проект</title>
+  
+  <!-- Google Fonts & System Fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Ambient Glowing Orbs Background -->
+  <div class="ambient-bg">
+    <div class="ambient-texture"></div>
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+    <div class="ambient-orb ambient-orb-4"></div>
+  </div>
+
+  <!-- Floating Capsule Navigation Header -->
+  <header class="site-header">
+    <nav class="nav-capsule">
+      <a href="#hero" class="nav-link active">Главная</a>
+      <a href="#video-section" class="nav-link">Видеообзор</a>
+      <a href="#gallery-section" class="nav-link">Галерея</a>
+      <a href="#economics-section" class="nav-link">Экономика</a>
+      <a href="#model-section" class="nav-link">3D Модель</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="hero-bg">
+      <img src="assets/hero-bg.jpg" alt="Умная теплица 3D фон" class="hero-bg-img" />
+      <div class="hero-gradient-overlay"></div>
+    </div>
+    <div class="container hero-content">
+      <div class="section-tag">
+        <span class="highlight-dot"></span>
+        Автоматизированный агрокомплекс
+      </div>
+      <h1 class="hero-title">Умная<br />теплица</h1>
+      <p class="hero-subtitle">Мой первый 3D проект</p>
+      
+      <div class="hero-actions">
+        <a href="#video-section" class="btn-primary-pill">
+          <span>Посмотреть видео</span>
+          <span class="btn-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </span>
+        </a>
+        <a href="#model-section" class="btn-primary-pill" style="background: rgba(59, 167, 79, 0.2); border-color: rgba(59, 167, 79, 0.5);">
+          <span>Открыть 3D модель</span>
+          <span class="btn-icon" style="background: var(--accent-green-bright); color: #040805;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </span>
+        </a>
+      </div>
+
+      <div class="hero-highlights">
+        <div class="highlight-card">
+          <span class="highlight-dot"></span>
+          <span>Полный климат-контроль</span>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-dot"></span>
+          <span>Автоматический капельный полив</span>
+        </div>
+        <div class="highlight-card">
+          <span class="highlight-dot"></span>
+          <span>Фито-освещение полного спектра</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Review Section -->
+  <section id="video-section" class="video-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Демонстрация проекта</div>
+        <h2 class="section-title">Видео обзор теплицы</h2>
+        <p class="section-subtitle">
+          Подробный видео-обзор концепции умной теплицы: архитектура, инженерные модули и принципы работы системы
+        </p>
+      </div>
+
+      <div class="video-container-wrapper">
+        <div class="video-glass-card" id="video-card">
+          <video id="main-video" class="video-element" poster="assets/video-poster.jpg" preload="metadata">
+            <source src="Видео обзор/умная теплицы.mp4" type="video/mp4" />
+            Ваш браузер не поддерживает видео HTML5.
+          </video>
+
+          <!-- Central Big Play Button -->
+          <div class="video-center-play-btn" id="video-center-play" title="Воспроизвести">
+            <svg viewBox="0 0 24 24">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </div>
+
+          <!-- Video Overlay Custom Controls -->
+          <div class="video-overlay" id="video-overlay">
+            <div></div> <!-- Top placeholder -->
+            <div class="video-bottom-bar">
+              <div class="video-progress-container" id="video-progress-container">
+                <div class="video-progress-buffered" id="video-progress-buffered"></div>
+                <div class="video-progress-filled" id="video-progress-filled"></div>
+              </div>
+
+              <div class="video-controls-row">
+                <div class="video-controls-left">
+                  <button class="video-control-btn" id="video-play-pause" title="Воспроизведение / Пауза">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                  </button>
+
+                  <div class="volume-slider-wrapper">
+                    <button class="video-control-btn" id="video-mute-btn" title="Звук">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                      </svg>
+                    </button>
+                    <input type="range" class="volume-slider" id="video-volume" min="0" max="1" step="0.05" value="1" />
+                  </div>
+
+                  <span class="video-time" id="video-time">00:00 / 00:00</span>
+                </div>
+
+                <div class="video-controls-right">
+                  <button class="video-control-btn" id="video-fullscreen-btn" title="Полноэкранный режим">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <polyline points="9 21 3 21 3 15"></polyline>
+                      <line x1="21" y1="3" x2="14" y2="10"></line>
+                      <line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery-section" class="gallery-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Фотогалерея</div>
+        <h2 class="section-title">Галерея проекта</h2>
+        <p class="section-subtitle">
+          Переключайтесь между финальными фотореалистичными рендерами и рабочими этапами моделирования
+        </p>
+      </div>
+
+      <!-- Capsule Switcher Tabs (Figma Design) -->
+      <div class="gallery-tabs-capsule-wrapper">
+        <div class="gallery-tabs-capsule">
+          <button class="gallery-tab-btn active" data-tab="rendered">
+            <span>Отрендеренные фото</span>
+            <span class="tab-count">6</span>
+          </button>
+          <button class="gallery-tab-btn" data-tab="raw">
+            <span>Сырые фото</span>
+            <span class="tab-count">10</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D Coverflow Carousel Showcase -->
+      <div class="gallery-showcase">
+        <button class="gallery-nav-btn gallery-nav-prev" id="gallery-prev-btn" title="Предыдущее фото">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="gallery-stage" id="gallery-stage">
+          <!-- Rendered dynamically by main.js -->
+        </div>
+
+        <button class="gallery-nav-btn gallery-nav-next" id="gallery-next-btn" title="Следующее фото">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Thumbnails Filmstrip -->
+      <div class="gallery-thumbs-wrapper" id="gallery-thumbs">
+        <!-- Rendered dynamically by main.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Economics & Technology Section -->
+  <section id="economics-section" class="economics-section">
+    <div class="container">
+      <div class="quote-banner">
+        <h2 class="quote-text">«С заботой об экологии, с умом к технологиям»</h2>
+      </div>
+
+      <div class="economics-card-wrapper">
+        <div class="economics-glass-card">
+          <div class="section-tag" style="margin-bottom: 1.5rem;">Бизнес-модель и расчёты</div>
+          <h3 style="font-family: var(--font-heading); font-size: 1.8rem; margin-bottom: 1.5rem;">Экономика теплиц</h3>
+
+          <div class="economics-table-responsive">
+            <table class="econ-table">
+              <thead>
+                <tr>
+                  <th class="th-params">Параметры</th>
+                  <th class="th-strawberry">🍓 Клубника</th>
+                  <th class="th-cucumber">🥒 Огурцы</th>
+                  <th class="th-greens">🥬 Зелень</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><div class="param-name">🌱 1. Культура</div></td>
+                  <td>Клубника</td>
+                  <td>Огурцы</td>
+                  <td>Зелень</td>
+                </tr>
+                <tr>
+                  <td><div class="param-name">📐 2. Площадь теплицы</div></td>
+                  <td>100 кв.м</td>
+                  <td>100 кв.м</td>
+                  <td>100 кв.м</td>
+                </tr>
+                <tr>
+                  <td><div class="param-name">₽ 3. Цена за 1 кг (руб)</div></td>
+                  <td>1 500 ₽</td>
+                  <td>400 ₽</td>
+                  <td>800 ₽</td>
+                </tr>
+                <tr>
+                  <td><div class="param-name">⚖️ 4. Урожай в месяц (кг)</div></td>
+                  <td>125 кг</td>
+                  <td>1 800 кг</td>
+                  <td>500 кг</td>
+                </tr>
+                <tr>
+                  <td><div class="param-name">💰 5. Выручка в месяц</div></td>
+                  <td class="val-revenue">187 500 ₽</td>
+                  <td class="val-revenue">720 000 ₽</td>
+                  <td class="val-revenue">400 000 ₽</td>
+                </tr>
+                <tr>
+                  <td><div class="param-name">💳 6. Расходы в месяц (свет, вода, семена)</div></td>
+                  <td class="val-cost">33 500 ₽</td>
+                  <td class="val-cost">34 500 ₽</td>
+                  <td class="val-cost">22 000 ₽</td>
+                </tr>
+                <tr>
+                  <td><div class="param-name">📈 7. Чистая прибыль</div></td>
+                  <td><span class="val-profit profit-strawberry">154 000 ₽</span></td>
+                  <td><span class="val-profit profit-cucumber">685 500 ₽</span></td>
+                  <td><span class="val-profit profit-greens">378 000 ₽</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Interactive Calculator -->
+          <div class="econ-calculator-box">
+            <div class="calc-header">
+              <div class="calc-title">🧮 Интерактивный калькулятор окупаемости</div>
+              <span style="font-size: 0.85rem; color: var(--text-muted);">Пересчёт параметров в реальном времени</span>
+            </div>
+
+            <div class="calc-inputs-grid">
+              <div class="calc-field">
+                <label for="calc-area">Площадь теплицы (кв. м):</label>
+                <input type="number" id="calc-area" min="10" max="5000" step="10" value="100" />
+              </div>
+              <div class="calc-field">
+                <label for="calc-crop">Выбор агрокультуры:</label>
+                <select id="calc-crop">
+                  <option value="strawberry">🍓 Клубника (1 500 ₽/кг)</option>
+                  <option value="cucumber" selected>🥒 Огурцы (400 ₽/кг)</option>
+                  <option value="greens">🥬 Зелень (800 ₽/кг)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="calc-results-row">
+              <div class="calc-res-item">
+                <div class="calc-res-label">Прогноз урожая:</div>
+                <div class="calc-res-val" id="res-yield" style="color: #ffffff;">1 800 кг</div>
+              </div>
+              <div class="calc-res-item">
+                <div class="calc-res-label">Выручка / мес:</div>
+                <div class="calc-res-val val-revenue" id="res-revenue">720 000 ₽</div>
+              </div>
+              <div class="calc-res-item">
+                <div class="calc-res-label">Расходы / мес:</div>
+                <div class="calc-res-val val-cost" id="res-cost">34 500 ₽</div>
+              </div>
+              <div class="calc-res-item">
+                <div class="calc-res-label">Чистая прибыль / мес:</div>
+                <div class="calc-res-val" id="res-profit" style="color: #4ade80;">685 500 ₽</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 3D Model Section -->
+  <section id="model-section" class="model-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Интерактивный 3D просмотрщик</div>
+        <h2 class="section-title">3D Модель</h2>
+        <p class="section-subtitle">
+          Вращайте, масштабируйте и исследуйте устройство умной теплицы со всех ракурсов прямо в браузере
+        </p>
+      </div>
+
+      <div class="model-viewer-wrapper">
+        <div class="model-canvas-container" id="model-container">
+          <!-- 3D Canvas -->
+          <canvas id="three-canvas"></canvas>
+
+          <!-- Loading Spinner -->
+          <div class="model-loader" id="model-loader">
+            <div class="loader-spinner"></div>
+            <div class="loader-text" id="loader-text">Загрузка 3D модели... 0%</div>
+            <div class="loader-progress-bar">
+              <div class="loader-progress-fill" id="loader-progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Top Toolbar Controls -->
+          <div class="model-toolbar">
+            <div class="toolbar-group">
+              <button class="tool-btn" id="btn-auto-rotate" title="Авто-вращение модели">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+                </svg>
+                <span>Авто-вращение</span>
+              </button>
+              <button class="tool-btn" id="btn-wireframe" title="Режим сетки">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></polyline>
+                  <line x1="3" y1="9" x2="21" y2="9"></line>
+                  <line x1="3" y1="15" x2="21" y2="15"></line>
+                  <line x1="9" y1="3" x2="9" y2="21"></line>
+                  <line x1="15" y1="3" x2="15" y2="21"></line>
+                </svg>
+                <span>Сетка</span>
+              </button>
+            </div>
+
+            <div class="toolbar-group">
+              <button class="tool-btn active" data-light-mode="day" title="Дневной естественный свет">☀️ Дневной</button>
+              <button class="tool-btn" data-light-mode="studio" title="Студийное освещение">💡 Студия</button>
+              <button class="tool-btn" data-light-mode="grow" title="Фито-освещение теплицы">🌱 Фитосвет</button>
+              <button class="tool-btn" data-light-mode="night" title="Ночной режим">🌙 Ночь</button>
+            </div>
+
+            <div class="toolbar-group">
+              <button class="tool-btn" id="btn-zoom-in" title="Приблизить">🔍 +</button>
+              <button class="tool-btn" id="btn-zoom-out" title="Отдалить">🔍 −</button>
+              <button class="tool-btn" id="btn-reset-cam" title="Сбросить ракурс">🎯 Сброс</button>
+              <button class="tool-btn" id="btn-fullscreen-3d" title="Полноэкранный режим">⛶</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mouse Controls Guide (Matching Figma Design) -->
+        <div class="model-controls-guide">
+          <!-- Rotate Mouse Icon (LMB Active) -->
+          <div class="guide-item">
+            <svg class="mouse-icon-svg" viewBox="0 0 34 47" fill="none">
+              <!-- Mouse Body -->
+              <rect x="1" y="1" width="32" height="45" rx="16" stroke="white" stroke-width="2"/>
+              <!-- Divider lines -->
+              <line x1="1" y1="23" x2="33" y2="23" stroke="white" stroke-width="2"/>
+              <line x1="17" y1="1" x2="17" y2="23" stroke="white" stroke-width="2"/>
+              <!-- LMB Highlight -->
+              <path d="M1 17 C1 8.16 8.16 1 17 1 V23 H1 Z" fill="#065B10"/>
+            </svg>
+            <span>- Вращение</span>
+          </div>
+
+          <!-- Pan Mouse Icon (RMB Active) -->
+          <div class="guide-item">
+            <svg class="mouse-icon-svg" viewBox="0 0 34 47" fill="none">
+              <!-- Mouse Body -->
+              <rect x="1" y="1" width="32" height="45" rx="16" stroke="white" stroke-width="2"/>
+              <!-- Divider lines -->
+              <line x1="1" y1="23" x2="33" y2="23" stroke="white" stroke-width="2"/>
+              <line x1="17" y1="1" x2="17" y2="23" stroke="white" stroke-width="2"/>
+              <!-- RMB Highlight -->
+              <path d="M33 17 C33 8.16 25.84 1 17 1 V23 H33 Z" fill="#065B10"/>
+            </svg>
+            <span>- Перетаскивание</span>
+          </div>
+
+          <!-- Zoom Mouse Icon (Wheel Active) -->
+          <div class="guide-item">
+            <svg class="mouse-icon-svg" viewBox="0 0 34 47" fill="none">
+              <!-- Mouse Body -->
+              <rect x="1" y="1" width="32" height="45" rx="16" stroke="white" stroke-width="2"/>
+              <!-- Scroll Wheel Highlight -->
+              <rect x="14" y="8" width="6" height="15" rx="3" fill="#065B10" stroke="white" stroke-width="1.5"/>
+            </svg>
+            <span>- Приближение</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Fullscreen Lightbox Modal -->
+  <div class="lightbox-modal" id="lightbox-modal">
+    <button class="lightbox-close-btn" id="lightbox-close" title="Закрыть (Esc)">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <button class="lightbox-nav-btn lightbox-prev" id="lightbox-prev" title="Предыдущее">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"></polyline>
+      </svg>
+    </button>
+
+    <div class="lightbox-content">
+      <img src="" alt="Фотография" class="lightbox-img" id="lightbox-img" />
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+
+    <button class="lightbox-nav-btn lightbox-next" id="lightbox-next" title="Следующее">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"></polyline>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <h3>Умная теплица</h3>
+          <p>Инновационный проект энергоэффективного автоматизированного агрокомплекса</p>
+        </div>
+        <div class="footer-nav">
+          <a href="#hero">Главная</a>
+          <a href="#video-section">Видеообзор</a>
+          <a href="#gallery-section">Галерея</a>
+          <a href="#economics-section">Экономика</a>
+          <a href="#model-section">3D Модель</a>
+        </div>
+        <button class="scroll-top-btn" id="scroll-top-btn" title="Наверх">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"></polyline>
+          </svg>
+        </button>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Умная теплица. Все права защищены.</div>
+        <div>Разработано с использованием Three.js, WebGL & HTML5</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/three.min.js"></script>
+  <script src="js/OrbitControls.js"></script>
+  <script src="js/GLTFLoader.js"></script>
+  <script src="js/model-viewer-custom.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
