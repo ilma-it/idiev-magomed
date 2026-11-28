@@ -26,7 +26,8 @@
 
   <!-- Floating Capsule Navigation Header -->
   <header class="site-header">
-    <nav class="nav-capsule">
+    <nav class="nav-capsule" id="nav-capsule">
+      <div class="nav-indicator-pill" id="nav-indicator-pill"></div>
       <a href="#hero" class="nav-link active">Главная</a>
       <a href="#video-section" class="nav-link">Видеообзор</a>
       <a href="#gallery-section" class="nav-link">Галерея</a>
@@ -41,15 +42,13 @@
       <img src="assets/hero-bg.jpg" alt="Умная теплица 3D фон" class="hero-bg-img" />
       <div class="hero-gradient-overlay"></div>
     </div>
-    <div class="container hero-content">
-      <div class="section-tag">
-        <span class="highlight-dot"></span>
-        Автоматизированный агрокомплекс
+    <div class="container hero-container">
+      <div class="hero-content">
+        <h1 class="hero-title">Умная<br />теплица</h1>
+        <p class="hero-subtitle">Мой первый 3D проект</p>
       </div>
-      <h1 class="hero-title">Умная<br />теплица</h1>
-      <p class="hero-subtitle">Мой первый 3D проект</p>
-      
-      <div class="hero-actions">
+
+      <div class="hero-bottom-action">
         <a href="#video-section" class="btn-primary-pill">
           <span>Посмотреть видео</span>
           <span class="btn-icon">
@@ -58,31 +57,6 @@
             </svg>
           </span>
         </a>
-        <a href="#model-section" class="btn-primary-pill" style="background: rgba(59, 167, 79, 0.2); border-color: rgba(59, 167, 79, 0.5);">
-          <span>Открыть 3D модель</span>
-          <span class="btn-icon" style="background: var(--accent-green-bright); color: #040805;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-              <line x1="12" y1="22.08" x2="12" y2="12"></line>
-            </svg>
-          </span>
-        </a>
-      </div>
-
-      <div class="hero-highlights">
-        <div class="highlight-card">
-          <span class="highlight-dot"></span>
-          <span>Полный климат-контроль</span>
-        </div>
-        <div class="highlight-card">
-          <span class="highlight-dot"></span>
-          <span>Автоматический капельный полив</span>
-        </div>
-        <div class="highlight-card">
-          <span class="highlight-dot"></span>
-          <span>Фито-освещение полного спектра</span>
-        </div>
       </div>
     </div>
   </section>
@@ -173,7 +147,8 @@
 
       <!-- Capsule Switcher Tabs (Figma Design) -->
       <div class="gallery-tabs-capsule-wrapper">
-        <div class="gallery-tabs-capsule">
+        <div class="gallery-tabs-capsule" id="gallery-tabs-capsule">
+          <div class="gallery-tabs-indicator" id="gallery-tabs-indicator"></div>
           <button class="gallery-tab-btn active" data-tab="rendered">
             <span>Отрендеренные фото</span>
             <span class="tab-count">6</span>
@@ -384,7 +359,15 @@
               <button class="tool-btn" id="btn-zoom-in" title="Приблизить">🔍 +</button>
               <button class="tool-btn" id="btn-zoom-out" title="Отдалить">🔍 −</button>
               <button class="tool-btn" id="btn-reset-cam" title="Сбросить ракурс">🎯 Сброс</button>
-              <button class="tool-btn" id="btn-fullscreen-3d" title="Полноэкранный режим">⛶</button>
+              <button class="tool-btn btn-fullscreen" id="btn-fullscreen-3d" title="На весь экран">
+                <svg class="fs-icon-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+                <svg class="fs-icon-close" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                  <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>
+                </svg>
+                <span class="fs-btn-text">На весь экран</span>
+              </button>
             </div>
           </div>
         </div>
@@ -493,6 +476,8 @@
   <!-- Scripts -->
   <script src="js/three.min.js"></script>
   <script src="js/OrbitControls.js"></script>
+  <script src="js/MTLLoader.js"></script>
+  <script src="js/OBJLoader.js"></script>
   <script src="js/GLTFLoader.js"></script>
   <script src="js/model-viewer-custom.js"></script>
   <script src="js/main.js"></script>

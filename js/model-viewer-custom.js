@@ -6,9 +6,9 @@
 (function () {
   let scene, camera, renderer, controls;
   let modelGroup = null;
-  let initialCameraPos = { x: 0, y: 3, z: 8 };
-  let initialTarget = { x: 0, y: 1, z: 0 };
-  let dirLight, ambientLight, growLight;
+  let initialCameraPos = { x: 12.5, y: 8.5, z: 13.5 };
+  let initialTarget = { x: 0, y: 2.5, z: 0 };
+  let dirLight, ambientLight, growLight, fillLight;
   let isWireframe = false;
   let currentLightingMode = 'day';
 
@@ -23,11 +23,11 @@
   function init() {
     // 1. Scene setup
     scene = new THREE.Scene();
-    scene.background = null; // Transparent or CSS gradient background
+    scene.background = null;
 
     // 2. Camera setup
     const aspect = container.clientWidth / container.clientHeight;
-    camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 1000);
+    camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 500);
     camera.position.set(initialCameraPos.x, initialCameraPos.y, initialCameraPos.z);
 
     // 3. Renderer setup
@@ -45,14 +45,25 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-    // 4. Orbit Controls
+    // 4. Orbit Controls (Configured to match Figma graphic guide)
     controls = new THREE.OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
-    controls.maxPolarAngle = Math.PI / 2 + 0.1; // Don't go below ground too much
-    controls.minDistance = 2;
-    controls.maxDistance = 25;
+    controls.maxPolarAngle = Math.PI / 2 + 0.05; // Ground collision limit
+    controls.minDistance = 3;
+    controls.maxDistance = 45;
     controls.target.set(initialTarget.x, initialTarget.y, initialTarget.z);
+
+    // Left Mouse: Rotate, Middle: Zoom, Right: Pan (matches user guide icons)
+    controls.mouseButtons = {
+      LEFT: THREE.MOUSE.ROTATE,
+      MIDDLE: THREE.MOUSE.DOLLY,
+      RIGHT: THREE.MOUSE.PAN
+    };
+    controls.touches = {
+      ONE: THREE.TOUCH.ROTATE,
+      TWO: THREE.TOUCH.DOLLY_PAN
+    };
 
     // 5. Lighting Setup
     setupLighting();
@@ -60,11 +71,12 @@
     // 6. Ground Shadow Receiver
     createShadowPlane();
 
-    // 7. Load GLB Model
+    // 7. Load 3D Model with normalization
     loadModel();
 
-    // 8. Event Listeners
+    // 8. Event Listeners & Fullscreen
     window.addEventListener('resize', onWindowResize);
+    setupFullscreenHandling();
     setupToolbar();
 
     // 9. Animation Loop
@@ -73,18 +85,18 @@
 
   function setupLighting() {
     // Ambient light
-    ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
+    ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
     scene.add(ambientLight);
 
     // Main Directional Sun
     dirLight = new THREE.DirectionalLight(0xfffaed, 1.8);
-    dirLight.position.set(10, 15, 8);
+    dirLight.position.set(15, 25, 18);
     dirLight.castShadow = true;
     dirLight.shadow.mapSize.width = 2048;
     dirLight.shadow.mapSize.height = 2048;
     dirLight.shadow.camera.near = 0.5;
-    dirLight.shadow.camera.far = 40;
-    const d = 10;
+    dirLight.shadow.camera.far = 60;
+    const d = 16;
     dirLight.shadow.camera.left = -d;
     dirLight.shadow.camera.right = d;
     dirLight.shadow.camera.top = d;
@@ -93,20 +105,20 @@
     scene.add(dirLight);
 
     // Fill Light (Soft emerald tint from greenhouse ambient)
-    const fillLight = new THREE.DirectionalLight(0x78e08f, 0.6);
-    fillLight.position.set(-10, 8, -8);
+    fillLight = new THREE.DirectionalLight(0x78e08f, 0.6);
+    fillLight.position.set(-15, 12, -15);
     scene.add(fillLight);
 
     // Phytolight (Greenhouse grow-light spectrum for specialized mode)
-    growLight = new THREE.PointLight(0xff1493, 0, 20);
+    growLight = new THREE.PointLight(0xff1493, 0, 30);
     growLight.position.set(0, 5, 0);
     scene.add(growLight);
   }
 
   function createShadowPlane() {
-    const shadowGeo = new THREE.PlaneGeometry(30, 30);
+    const shadowGeo = new THREE.PlaneGeometry(60, 60);
     const shadowMat = new THREE.ShadowMaterial({
-      opacity: 0.35
+      opacity: 0.25
     });
     const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
     shadowPlane.rotation.x = -Math.PI / 2;
@@ -116,77 +128,165 @@
   }
 
   function loadModel() {
-    const gltfLoader = new THREE.GLTFLoader();
-    const modelPath = '3D модель/Мой первый 3D.glb';
+    const candidateSources = [
+      {
+        basePath: 'assets/model/',
+        mtl: 'greenhouse.mtl',
+        obj: 'greenhouse.obj'
+      },
+      {
+        basePath: encodeURI('3D модель/'),
+        mtl: encodeURI('Мой первый1 3D.mtl'),
+        obj: encodeURI('Мой первый1 3D.obj')
+      }
+    ];
+    let sourceIdx = 0;
 
-    gltfLoader.load(
-      modelPath,
-      function (gltf) {
-        modelGroup = gltf.scene;
+    function onModelLoaded(loadedObject) {
+      modelGroup = loadedObject;
 
-        // Traverse meshes to enable shadows and optimize materials
-        modelGroup.traverse(function (child) {
-          if (child.isMesh) {
-            child.castShadow = true;
-            child.receiveShadow = true;
-            if (child.material) {
-              child.material.roughness = Math.min(child.material.roughness, 0.85);
-              child.material.metalness = Math.max(child.material.metalness, 0.1);
-              child.material.needsUpdate = true;
+      const maxAnisotropy = renderer && renderer.capabilities ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 4;
+
+      // Traverse and safely process materials without NaN corruption
+      modelGroup.traverse(function (child) {
+        if (child.isMesh) {
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          let isTransparentMesh = false;
+
+          mats.forEach((mat) => {
+            if (mat) {
+              if (mat.map) {
+                mat.map.encoding = THREE.sRGBEncoding;
+                mat.map.anisotropy = maxAnisotropy;
+                mat.map.needsUpdate = true;
+              }
+              if (typeof mat.roughness === 'number') {
+                mat.roughness = Math.min(Math.max(mat.roughness, 0.2), 0.85);
+              }
+              if (typeof mat.metalness === 'number') {
+                mat.metalness = Math.min(Math.max(mat.metalness, 0.05), 0.8);
+              }
+              // Ensure thin SketchUp surfaces render properly from both sides
+              mat.side = THREE.DoubleSide;
+              if (mat.transparent || mat.opacity < 1) {
+                isTransparentMesh = true;
+                mat.transparent = true;
+                mat.depthWrite = false;
+              }
+              mat.needsUpdate = true;
             }
-          }
-        });
+          });
 
-        // Compute Bounding Box & Center Model
-        const box = new THREE.Box3().setFromObject(modelGroup);
-        const center = box.getCenter(new THREE.Vector3());
-        const size = box.getSize(new THREE.Vector3());
-
-        // Center on X and Z, put bottom on ground Y = 0
-        modelGroup.position.x = -center.x;
-        modelGroup.position.y = -box.min.y;
-        modelGroup.position.z = -center.z;
-
-        scene.add(modelGroup);
-
-        // Adjust camera to fit the model gracefully
-        const maxDim = Math.max(size.x, size.y, size.z);
-        const fov = camera.fov * (Math.PI / 180);
-        let cameraZ = Math.abs(maxDim / 2 / Math.tan(fov / 2)) * 1.6;
-        cameraZ = Math.max(cameraZ, 4);
-
-        initialCameraPos = { x: cameraZ * 0.7, y: maxDim * 0.75, z: cameraZ * 0.9 };
-        initialTarget = { x: 0, y: size.y * 0.4, z: 0 };
-
-        camera.position.set(initialCameraPos.x, initialCameraPos.y, initialCameraPos.z);
-        camera.lookAt(initialTarget.x, initialTarget.y, initialTarget.z);
-        controls.target.set(initialTarget.x, initialTarget.y, initialTarget.z);
-        controls.update();
-
-        // Hide Loader
-        if (loaderEl) {
-          loaderEl.classList.add('loaded');
-          setTimeout(() => {
-            loaderEl.style.display = 'none';
-          }, 500);
+          // Glass panels stay translucent to light so interior details stay bright
+          child.castShadow = !isTransparentMesh;
+          child.receiveShadow = !isTransparentMesh;
         }
-      },
-      function (xhr) {
-        if (xhr.lengthComputable) {
-          const percent = Math.round((xhr.loaded / xhr.total) * 100);
-          if (progressFill) progressFill.style.width = percent + '%';
-          if (loaderText) loaderText.textContent = `Загрузка 3D модели... ${percent}%`;
-        }
-      },
-      function (error) {
-        console.error('Error loading 3D model:', error);
+      });
+
+      // Compute Initial Bounding Box & Normalize Model Scale
+      const rawBox = new THREE.Box3().setFromObject(modelGroup);
+      const rawSize = rawBox.getSize(new THREE.Vector3());
+      const maxDim = Math.max(rawSize.x, rawSize.y, rawSize.z);
+
+      // Normalize greenhouse so max dimension is a clean 12 units
+      const targetScale = maxDim > 0 ? (12 / maxDim) : 1;
+      modelGroup.scale.set(targetScale, targetScale, targetScale);
+
+      // Recompute Bounding Box after scaling
+      const box = new THREE.Box3().setFromObject(modelGroup);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+
+      // Center horizontally on X & Z, place base on ground Y = 0
+      modelGroup.position.x = -center.x;
+      modelGroup.position.y = -box.min.y;
+      modelGroup.position.z = -center.z;
+
+      scene.add(modelGroup);
+
+      // Optimal camera angle to view the greenhouse from a dynamic 3/4 perspective
+      const targetY = size.y * 0.45;
+      initialTarget = { x: 0, y: targetY, z: 0 };
+      initialCameraPos = { x: 11.5, y: 6.5, z: 12.5 };
+
+      camera.position.set(initialCameraPos.x, initialCameraPos.y, initialCameraPos.z);
+      camera.lookAt(initialTarget.x, initialTarget.y, initialTarget.z);
+
+      controls.target.set(initialTarget.x, initialTarget.y, initialTarget.z);
+      controls.minDistance = 3;
+      controls.maxDistance = 45;
+      controls.update();
+
+      // Position phytolight inside the greenhouse upper frame
+      if (growLight) {
+        growLight.position.set(0, Math.max(size.y * 0.8, 2.5), 0);
+      }
+
+      // Smoothly hide loader
+      if (loaderEl) {
+        loaderEl.classList.add('loaded');
+        setTimeout(() => {
+          loaderEl.style.display = 'none';
+        }, 500);
+      }
+    }
+
+    function onProgress(xhr) {
+      if (xhr.lengthComputable && xhr.total > 0) {
+        const percent = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
+        if (progressFill) progressFill.style.width = percent + '%';
+        if (loaderText) loaderText.textContent = `Загрузка 3D модели... ${percent}%`;
+      } else if (xhr.loaded > 0) {
+        const kb = Math.round(xhr.loaded / 1024);
+        if (progressFill) progressFill.style.width = '65%';
+        if (loaderText) loaderText.textContent = `Загрузка 3D модели... ${kb} КБ`;
+      }
+    }
+
+    function handleLoadFailure(source, error) {
+      console.warn('3D model load failed for: ' + source.basePath + source.obj, error);
+      sourceIdx++;
+      if (sourceIdx < candidateSources.length) {
+        attemptLoad(candidateSources[sourceIdx]);
+      } else {
+        console.error('All 3D model paths failed to load.');
         if (loaderText) {
           loaderText.innerHTML = '<span style="color:#e74c3c">Ошибка загрузки 3D модели. Нажмите для повтора</span>';
           loaderText.style.cursor = 'pointer';
           loaderText.onclick = () => location.reload();
         }
       }
-    );
+    }
+
+    function attemptLoad(source) {
+      const mtlLoader = new THREE.MTLLoader();
+      mtlLoader.setPath(source.basePath);
+      mtlLoader.setResourcePath(source.basePath);
+
+      mtlLoader.load(
+        source.mtl,
+        function (materials) {
+          materials.preload();
+          const objLoader = new THREE.OBJLoader();
+          objLoader.setMaterials(materials);
+          objLoader.setPath(source.basePath);
+          objLoader.load(
+            source.obj,
+            onModelLoaded,
+            onProgress,
+            function (err) {
+              handleLoadFailure(source, err);
+            }
+          );
+        },
+        undefined,
+        function (err) {
+          handleLoadFailure(source, err);
+        }
+      );
+    }
+
+    attemptLoad(candidateSources[0]);
   }
 
   function setLightingMode(mode) {
@@ -194,7 +294,7 @@
     switch (mode) {
       case 'day':
         ambientLight.color.setHex(0xffffff);
-        ambientLight.intensity = 0.85;
+        ambientLight.intensity = 0.9;
         dirLight.color.setHex(0xfffaed);
         dirLight.intensity = 1.8;
         growLight.intensity = 0;
@@ -235,7 +335,10 @@
     if (modelGroup) {
       modelGroup.traverse(function (child) {
         if (child.isMesh && child.material) {
-          child.material.wireframe = isWireframe;
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach((m) => {
+            if (m) m.wireframe = isWireframe;
+          });
         }
       });
     }
@@ -265,6 +368,109 @@
       }
     }
     step();
+  }
+
+  // =========================================================================
+  // Fullscreen Feature: Native + CSS Fullscreen Fallback
+  // =========================================================================
+  function isFullscreen() {
+    return !!(
+      document.fullscreenElement ||
+      document.webkitFullscreenElement ||
+      document.mozFullScreenElement ||
+      document.msFullscreenElement ||
+      container.classList.contains('is-fullscreen')
+    );
+  }
+
+  function toggleFullscreen() {
+    if (!isFullscreen()) {
+      if (container.requestFullscreen) {
+        container.requestFullscreen().catch(() => enterCssFullscreen());
+      } else if (container.webkitRequestFullscreen) {
+        container.webkitRequestFullscreen();
+      } else if (container.mozRequestFullScreen) {
+        container.mozRequestFullScreen();
+      } else if (container.msRequestFullscreen) {
+        container.msRequestFullscreen();
+      } else {
+        enterCssFullscreen();
+      }
+    } else {
+      if (document.exitFullscreen && document.fullscreenElement) {
+        document.exitFullscreen().catch(() => exitCssFullscreen());
+      } else if (document.webkitExitFullscreen && document.webkitFullscreenElement) {
+        document.webkitExitFullscreen();
+      } else if (document.mozCancelFullScreen && document.mozFullScreenElement) {
+        document.mozCancelFullScreen();
+      } else if (document.msExitFullscreen && document.msFullscreenElement) {
+        document.msExitFullscreen();
+      } else {
+        exitCssFullscreen();
+      }
+    }
+  }
+
+  function enterCssFullscreen() {
+    container.classList.add('is-fullscreen');
+    document.body.style.overflow = 'hidden';
+    updateFullscreenUi(true);
+    onWindowResize();
+  }
+
+  function exitCssFullscreen() {
+    container.classList.remove('is-fullscreen');
+    document.body.style.overflow = '';
+    updateFullscreenUi(false);
+    onWindowResize();
+  }
+
+  function updateFullscreenUi(fsActive) {
+    const fsBtn = document.getElementById('btn-fullscreen-3d');
+    if (!fsBtn) return;
+    const openIcon = fsBtn.querySelector('.fs-icon-open');
+    const closeIcon = fsBtn.querySelector('.fs-icon-close');
+    const btnText = fsBtn.querySelector('.fs-btn-text');
+
+    if (fsActive) {
+      fsBtn.title = 'Выйти из полноэкранного режима (Esc)';
+      if (openIcon) openIcon.style.display = 'none';
+      if (closeIcon) closeIcon.style.display = 'inline-block';
+      if (btnText) btnText.textContent = 'Свернуть';
+      fsBtn.classList.add('active');
+    } else {
+      fsBtn.title = 'На весь экран';
+      if (openIcon) openIcon.style.display = 'inline-block';
+      if (closeIcon) closeIcon.style.display = 'none';
+      if (btnText) btnText.textContent = 'На весь экран';
+      fsBtn.classList.remove('active');
+    }
+  }
+
+  function setupFullscreenHandling() {
+    ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach((evt) => {
+      document.addEventListener(evt, () => {
+        const active = isFullscreen();
+        updateFullscreenUi(active);
+        setTimeout(onWindowResize, 50);
+        setTimeout(onWindowResize, 200);
+      });
+    });
+
+    // ESC key listener for CSS fallback
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && container.classList.contains('is-fullscreen')) {
+        exitCssFullscreen();
+      }
+      if ((e.key === 'f' || e.key === 'F' || e.key === 'а' || e.key === 'А') && !e.target.matches('input, textarea, select')) {
+        if (container.matches(':hover') || isFullscreen()) {
+          toggleFullscreen();
+        }
+      }
+    });
+
+    // Double-click on 3D canvas to toggle fullscreen
+    canvas.addEventListener('dblclick', toggleFullscreen);
   }
 
   function setupToolbar() {
@@ -307,13 +513,7 @@
     // Fullscreen 3D Button
     const fullscreenBtn = document.getElementById('btn-fullscreen-3d');
     if (fullscreenBtn) {
-      fullscreenBtn.addEventListener('click', function () {
-        if (!document.fullscreenElement) {
-          container.requestFullscreen().catch((err) => console.log(err));
-        } else {
-          document.exitFullscreen();
-        }
-      });
+      fullscreenBtn.addEventListener('click', toggleFullscreen);
     }
 
     // Zoom Buttons
@@ -321,13 +521,13 @@
     const zoomOutBtn = document.getElementById('btn-zoom-out');
     if (zoomInBtn) {
       zoomInBtn.addEventListener('click', () => {
-        camera.position.addScaledVector(camera.getWorldDirection(new THREE.Vector3()), 1.2);
+        camera.position.addScaledVector(camera.getWorldDirection(new THREE.Vector3()), 1.8);
         controls.update();
       });
     }
     if (zoomOutBtn) {
       zoomOutBtn.addEventListener('click', () => {
-        camera.position.addScaledVector(camera.getWorldDirection(new THREE.Vector3()), -1.2);
+        camera.position.addScaledVector(camera.getWorldDirection(new THREE.Vector3()), -1.8);
         controls.update();
       });
     }
@@ -335,11 +535,12 @@
 
   function onWindowResize() {
     if (!container || !camera || !renderer) return;
-    const width = container.clientWidth;
-    const height = container.clientHeight;
+    const width = container.clientWidth || window.innerWidth;
+    const height = container.clientHeight || window.innerHeight;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   }
 
   function animate() {
