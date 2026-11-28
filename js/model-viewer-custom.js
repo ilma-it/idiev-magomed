@@ -609,9 +609,17 @@
     const closedCard = document.getElementById('model-closed-card');
     const closeBar = document.getElementById('model-close-bar');
 
-    if (closedCard) closedCard.style.display = 'none';
-    if (container) container.style.display = 'block';
-    if (closeBar) closeBar.style.display = 'flex';
+    if (closedCard) {
+      closedCard.classList.add('is-hidden');
+      closedCard.style.display = 'none';
+    }
+    if (container) {
+      container.classList.add('is-open');
+      container.style.display = 'block';
+    }
+    if (closeBar) {
+      closeBar.style.display = 'flex';
+    }
 
     if (!isModelInitialized) {
       isModelInitialized = true;
@@ -638,9 +646,17 @@
       toggleFullscreen();
     }
 
-    if (container) container.style.display = 'none';
-    if (closeBar) closeBar.style.display = 'none';
-    if (closedCard) closedCard.style.display = 'flex';
+    if (container) {
+      container.classList.remove('is-open');
+      container.style.display = 'none';
+    }
+    if (closeBar) {
+      closeBar.style.display = 'none';
+    }
+    if (closedCard) {
+      closedCard.classList.remove('is-hidden');
+      closedCard.style.display = 'flex';
+    }
 
     stopAnimation();
 
@@ -657,16 +673,19 @@
   function setupOpenCloseControls() {
     const openBtn = document.getElementById('btn-open-3d');
     if (openBtn) {
+      openBtn.onclick = open3DModel;
       openBtn.addEventListener('click', open3DModel);
     }
 
     const closeBtnToolbar = document.getElementById('btn-close-3d');
     if (closeBtnToolbar) {
+      closeBtnToolbar.onclick = close3DModel;
       closeBtnToolbar.addEventListener('click', close3DModel);
     }
 
     const closeBtnBottom = document.getElementById('btn-close-3d-bottom');
     if (closeBtnBottom) {
+      closeBtnBottom.onclick = close3DModel;
       closeBtnBottom.addEventListener('click', close3DModel);
     }
   }
