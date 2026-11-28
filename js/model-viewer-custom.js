@@ -80,7 +80,7 @@
     setupToolbar();
 
     // 9. Animation Loop
-    animate();
+    startAnimation();
   }
 
   function setupLighting() {
@@ -539,6 +539,12 @@
       fullscreenBtn.addEventListener('click', toggleFullscreen);
     }
 
+    // Close 3D Button in Toolbar
+    const closeBtn = document.getElementById('btn-close-3d');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', close3DModel);
+    }
+
     // Zoom Buttons
     const zoomInBtn = document.getElementById('btn-zoom-in');
     const zoomOutBtn = document.getElementById('btn-zoom-out');
@@ -559,25 +565,116 @@
   function onWindowResize() {
     if (!container || !camera || !renderer) return;
     const width = container.clientWidth || window.innerWidth;
-    const height = container.clientHeight || window.innerHeight;
+    const height = container.clientHeight || 720;
+    if (width === 0 || height === 0) return;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   }
 
-  function animate() {
-    requestAnimationFrame(animate);
+  let isAnimating = false;
+  let animFrameId = null;
+
+  function startAnimation() {
+    if (!isAnimating) {
+      isAnimating = true;
+      animateLoop();
+    }
+  }
+
+  function stopAnimation() {
+    isAnimating = false;
+    if (animFrameId) {
+      cancelAnimationFrame(animFrameId);
+      animFrameId = null;
+    }
+  }
+
+  function animateLoop() {
+    if (!isAnimating) return;
+    animFrameId = requestAnimationFrame(animateLoop);
     if (controls) controls.update();
     if (renderer && scene && camera) {
       renderer.render(scene, camera);
     }
   }
 
-  // Initialize on DOM ready
+  // =========================================================================
+  // Open & Close 3D Model Control
+  // =========================================================================
+  let isModelInitialized = false;
+
+  function open3DModel() {
+    const closedCard = document.getElementById('model-closed-card');
+    const closeBar = document.getElementById('model-close-bar');
+
+    if (closedCard) closedCard.style.display = 'none';
+    if (container) container.style.display = 'block';
+    if (closeBar) closeBar.style.display = 'flex';
+
+    if (!isModelInitialized) {
+      isModelInitialized = true;
+      init();
+    } else {
+      onWindowResize();
+      startAnimation();
+    }
+
+    setTimeout(() => {
+      onWindowResize();
+      if (window.scrollToFocalElement) {
+        window.scrollToFocalElement('model-section');
+      }
+    }, 80);
+  }
+
+  function close3DModel() {
+    const closedCard = document.getElementById('model-closed-card');
+    const closeBar = document.getElementById('model-close-bar');
+
+    // Exit fullscreen if active
+    if (typeof isFullscreen === 'function' && isFullscreen()) {
+      toggleFullscreen();
+    }
+
+    if (container) container.style.display = 'none';
+    if (closeBar) closeBar.style.display = 'none';
+    if (closedCard) closedCard.style.display = 'flex';
+
+    stopAnimation();
+
+    setTimeout(() => {
+      if (window.scrollToFocalElement) {
+        window.scrollToFocalElement('model-section');
+      }
+    }, 50);
+  }
+
+  window.openGreenhouse3D = open3DModel;
+  window.closeGreenhouse3D = close3DModel;
+
+  function setupOpenCloseControls() {
+    const openBtn = document.getElementById('btn-open-3d');
+    if (openBtn) {
+      openBtn.addEventListener('click', open3DModel);
+    }
+
+    const closeBtnToolbar = document.getElementById('btn-close-3d');
+    if (closeBtnToolbar) {
+      closeBtnToolbar.addEventListener('click', close3DModel);
+    }
+
+    const closeBtnBottom = document.getElementById('btn-close-3d-bottom');
+    if (closeBtnBottom) {
+      closeBtnBottom.addEventListener('click', close3DModel);
+    }
+  }
+
+  // Bind Open/Close button triggers on DOM ready
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', setupOpenCloseControls);
   } else {
-    init();
+    setupOpenCloseControls();
   }
 })();

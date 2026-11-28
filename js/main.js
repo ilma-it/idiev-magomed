@@ -132,30 +132,12 @@ document.addEventListener('DOMContentLoaded', function () {
       }
 
       card.innerHTML = `
-        <img src="${item.src}" alt="${item.title}" loading="lazy" />
-        <div class="gallery-card-info">
-          <div>
-            <span class="section-tag" style="padding:0.2rem 0.75rem; font-size:0.75rem; margin-bottom:0.35rem;">${item.tag}</span>
-            <div class="gallery-card-title">${item.title}</div>
-          </div>
-          <div class="gallery-card-actions">
-            <button class="gallery-icon-btn btn-view-fullscreen" title="Открыть во весь экран">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <polyline points="9 21 3 21 3 15"></polyline>
-                <line x1="21" y1="3" x2="14" y2="10"></line>
-                <line x1="3" y1="21" x2="10" y2="14"></line>
-              </svg>
-            </button>
-          </div>
-        </div>
+        <img src="${item.src}" alt="Фото ${index + 1}" loading="lazy" />
+        <div class="gallery-photo-badge">${index + 1} / ${items.length}</div>
       `;
 
       card.addEventListener('click', function (e) {
-        if (e.target.closest('.btn-view-fullscreen')) {
-          e.stopPropagation();
-          openLightbox(index);
-        } else if (index === prevIdx) {
+        if (index === prevIdx) {
           prevSlide();
         } else if (index === nextIdx) {
           nextSlide();
@@ -314,7 +296,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const items = galleryData[currentCategory];
     const item = items[lightboxIndex];
     lightboxImg.src = item.src;
-    lightboxCaption.textContent = `${item.title} (${lightboxIndex + 1} / ${items.length})`;
+    lightboxCaption.textContent = `${lightboxIndex + 1} / ${items.length}`;
   }
 
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
@@ -621,12 +603,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Smoothly scroll so that the focal element/card of the target section is in the center of the viewport
   function scrollToFocalElement(targetId) {
+    const isModelOpen = document.getElementById('model-container') && document.getElementById('model-container').style.display !== 'none';
     const focalMap = {
       'hero': document.getElementById('hero'),
       'video-section': document.getElementById('video-card') || document.getElementById('video-section'),
       'gallery-section': document.querySelector('.gallery-showcase') || document.getElementById('gallery-section'),
       'economics-section': document.querySelector('.economics-glass-card') || document.getElementById('economics-section'),
-      'model-section': document.getElementById('model-container') || document.getElementById('model-section')
+      'model-section': isModelOpen ? document.getElementById('model-container') : (document.getElementById('model-closed-card') || document.getElementById('model-section'))
     };
 
     if (targetId === 'hero') {
@@ -658,6 +641,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  window.scrollToFocalElement = scrollToFocalElement;
+
   // Handle all section link clicks (Navbar, Hero button, Footer links)
   const allHashLinks = document.querySelectorAll('a[href^="#"]');
   allHashLinks.forEach((link) => {
@@ -669,6 +654,11 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!targetSection) return;
 
       e.preventDefault();
+
+      // If user clicked 3D Model link and model is closed, open it automatically
+      if (targetId === 'model-section' && window.openGreenhouse3D) {
+        window.openGreenhouse3D();
+      }
 
       // Lock scroll spy while smooth scrolling
       isClickScrolling = true;
