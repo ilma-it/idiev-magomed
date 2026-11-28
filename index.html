@@ -348,11 +348,32 @@
               </button>
             </div>
 
-            <div class="toolbar-group">
-              <button class="tool-btn active" data-light-mode="day" title="Дневной естественный свет">☀️ Дневной</button>
-              <button class="tool-btn" data-light-mode="studio" title="Студийное освещение">💡 Студия</button>
-              <button class="tool-btn" data-light-mode="grow" title="Фито-освещение теплицы">🌱 Фитосвет</button>
-              <button class="tool-btn" data-light-mode="night" title="Ночной режим">🌙 Ночь</button>
+            <div class="toolbar-group toolbar-mouse-guide">
+              <div class="guide-item">
+                <svg class="mouse-icon-svg" viewBox="0 0 34 47" fill="none">
+                  <rect x="1" y="1" width="32" height="45" rx="16" stroke="white" stroke-width="2"/>
+                  <line x1="1" y1="23" x2="33" y2="23" stroke="white" stroke-width="2"/>
+                  <line x1="17" y1="1" x2="17" y2="23" stroke="white" stroke-width="2"/>
+                  <path d="M1 17 C1 8.16 8.16 1 17 1 V23 H1 Z" fill="#22c55e"/>
+                </svg>
+                <span>- Вращение</span>
+              </div>
+              <div class="guide-item">
+                <svg class="mouse-icon-svg" viewBox="0 0 34 47" fill="none">
+                  <rect x="1" y="1" width="32" height="45" rx="16" stroke="white" stroke-width="2"/>
+                  <line x1="1" y1="23" x2="33" y2="23" stroke="white" stroke-width="2"/>
+                  <line x1="17" y1="1" x2="17" y2="23" stroke="white" stroke-width="2"/>
+                  <path d="M33 17 C33 8.16 25.84 1 17 1 V23 H33 Z" fill="#22c55e"/>
+                </svg>
+                <span>- Перетаскивание</span>
+              </div>
+              <div class="guide-item">
+                <svg class="mouse-icon-svg" viewBox="0 0 34 47" fill="none">
+                  <rect x="1" y="1" width="32" height="45" rx="16" stroke="white" stroke-width="2"/>
+                  <rect x="14" y="8" width="6" height="15" rx="3" fill="#22c55e" stroke="white" stroke-width="1.5"/>
+                </svg>
+                <span>- Приближение</span>
+              </div>
             </div>
 
             <div class="toolbar-group">
@@ -369,48 +390,6 @@
                 <span class="fs-btn-text">На весь экран</span>
               </button>
             </div>
-          </div>
-        </div>
-
-        <!-- Mouse Controls Guide (Matching Figma Design) -->
-        <div class="model-controls-guide">
-          <!-- Rotate Mouse Icon (LMB Active) -->
-          <div class="guide-item">
-            <svg class="mouse-icon-svg" viewBox="0 0 34 47" fill="none">
-              <!-- Mouse Body -->
-              <rect x="1" y="1" width="32" height="45" rx="16" stroke="white" stroke-width="2"/>
-              <!-- Divider lines -->
-              <line x1="1" y1="23" x2="33" y2="23" stroke="white" stroke-width="2"/>
-              <line x1="17" y1="1" x2="17" y2="23" stroke="white" stroke-width="2"/>
-              <!-- LMB Highlight -->
-              <path d="M1 17 C1 8.16 8.16 1 17 1 V23 H1 Z" fill="#065B10"/>
-            </svg>
-            <span>- Вращение</span>
-          </div>
-
-          <!-- Pan Mouse Icon (RMB Active) -->
-          <div class="guide-item">
-            <svg class="mouse-icon-svg" viewBox="0 0 34 47" fill="none">
-              <!-- Mouse Body -->
-              <rect x="1" y="1" width="32" height="45" rx="16" stroke="white" stroke-width="2"/>
-              <!-- Divider lines -->
-              <line x1="1" y1="23" x2="33" y2="23" stroke="white" stroke-width="2"/>
-              <line x1="17" y1="1" x2="17" y2="23" stroke="white" stroke-width="2"/>
-              <!-- RMB Highlight -->
-              <path d="M33 17 C33 8.16 25.84 1 17 1 V23 H33 Z" fill="#065B10"/>
-            </svg>
-            <span>- Перетаскивание</span>
-          </div>
-
-          <!-- Zoom Mouse Icon (Wheel Active) -->
-          <div class="guide-item">
-            <svg class="mouse-icon-svg" viewBox="0 0 34 47" fill="none">
-              <!-- Mouse Body -->
-              <rect x="1" y="1" width="32" height="45" rx="16" stroke="white" stroke-width="2"/>
-              <!-- Scroll Wheel Highlight -->
-              <rect x="14" y="8" width="6" height="15" rx="3" fill="#065B10" stroke="white" stroke-width="1.5"/>
-            </svg>
-            <span>- Приближение</span>
           </div>
         </div>
 

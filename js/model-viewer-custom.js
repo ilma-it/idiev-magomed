@@ -6,8 +6,8 @@
 (function () {
   let scene, camera, renderer, controls;
   let modelGroup = null;
-  let initialCameraPos = { x: 12.5, y: 8.5, z: 13.5 };
-  let initialTarget = { x: 0, y: 2.5, z: 0 };
+  let initialCameraPos = { x: 15.0, y: 9.0, z: 15.0 };
+  let initialTarget = { x: 0, y: 2.0, z: 0 };
   let dirLight, ambientLight, growLight, fillLight;
   let isWireframe = false;
   let currentLightingMode = 'day';
@@ -25,9 +25,9 @@
     scene = new THREE.Scene();
     scene.background = null;
 
-    // 2. Camera setup
+    // 2. Camera setup with ultra-close near plane to prevent clipping
     const aspect = container.clientWidth / container.clientHeight;
-    camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 500);
+    camera = new THREE.PerspectiveCamera(45, aspect, 0.02, 500);
     camera.position.set(initialCameraPos.x, initialCameraPos.y, initialCameraPos.z);
 
     // 3. Renderer setup
@@ -41,7 +41,7 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
+    renderer.toneMappingExposure = 0.95; // Balanced exposure to prevent white blowout
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -50,8 +50,8 @@
     controls.enableDamping = true;
     controls.dampingFactor = 0.05;
     controls.maxPolarAngle = Math.PI / 2 + 0.05; // Ground collision limit
-    controls.minDistance = 3;
-    controls.maxDistance = 45;
+    controls.minDistance = 4;
+    controls.maxDistance = 50;
     controls.target.set(initialTarget.x, initialTarget.y, initialTarget.z);
 
     // Left Mouse: Rotate, Middle: Zoom, Right: Pan (matches user guide icons)
@@ -84,19 +84,19 @@
   }
 
   function setupLighting() {
-    // Ambient light
-    ambientLight = new THREE.AmbientLight(0xffffff, 0.9);
+    // Ambient light - softly balanced to make interior equipment clearly visible
+    ambientLight = new THREE.AmbientLight(0xffffff, 0.45);
     scene.add(ambientLight);
 
-    // Main Directional Sun
-    dirLight = new THREE.DirectionalLight(0xfffaed, 1.8);
-    dirLight.position.set(15, 25, 18);
+    // Main Directional Sun - natural warm sunlight with rich contrast
+    dirLight = new THREE.DirectionalLight(0xfff6eb, 1.15);
+    dirLight.position.set(16, 26, 18);
     dirLight.castShadow = true;
     dirLight.shadow.mapSize.width = 2048;
     dirLight.shadow.mapSize.height = 2048;
     dirLight.shadow.camera.near = 0.5;
-    dirLight.shadow.camera.far = 60;
-    const d = 16;
+    dirLight.shadow.camera.far = 70;
+    const d = 18;
     dirLight.shadow.camera.left = -d;
     dirLight.shadow.camera.right = d;
     dirLight.shadow.camera.top = d;
@@ -104,8 +104,8 @@
     dirLight.shadow.bias = -0.0005;
     scene.add(dirLight);
 
-    // Fill Light (Soft emerald tint from greenhouse ambient)
-    fillLight = new THREE.DirectionalLight(0x78e08f, 0.6);
+    // Fill Light (Soft emerald ambient bounce light)
+    fillLight = new THREE.DirectionalLight(0x78e08f, 0.35);
     fillLight.position.set(-15, 12, -15);
     scene.add(fillLight);
 
@@ -116,13 +116,15 @@
   }
 
   function createShadowPlane() {
-    const shadowGeo = new THREE.PlaneGeometry(60, 60);
+    // Ground shadow receiver with depthWrite=false so it NEVER clips or obscures the greenhouse base
+    const shadowGeo = new THREE.PlaneGeometry(80, 80);
     const shadowMat = new THREE.ShadowMaterial({
-      opacity: 0.25
+      opacity: 0.22,
+      depthWrite: false
     });
     const shadowPlane = new THREE.Mesh(shadowGeo, shadowMat);
     shadowPlane.rotation.x = -Math.PI / 2;
-    shadowPlane.position.y = -0.01;
+    shadowPlane.position.y = -0.05;
     shadowPlane.receiveShadow = true;
     scene.add(shadowPlane);
   }
@@ -155,24 +157,42 @@
 
           mats.forEach((mat) => {
             if (mat) {
+              const matName = (mat.name || '').toLowerCase();
+
               if (mat.map) {
                 mat.map.encoding = THREE.sRGBEncoding;
                 mat.map.anisotropy = maxAnisotropy;
                 mat.map.needsUpdate = true;
               }
+
+              // Tone down blown-out whites (racks, robotic arms, beds, frames)
+              // so details and edges inside the greenhouse are clearly visible
+              if (matName.includes('soft_cloud') || matName.includes('frontcolor') || matName.includes('m00_')) {
+                if (mat.color) mat.color.setRGB(0.72, 0.74, 0.76);
+                if (mat.specular) mat.specular.setScalar(0.06);
+                mat.shininess = 12;
+              } else if (matName.includes('ash_whisper') || matName.includes('m02_')) {
+                if (mat.color) mat.color.setRGB(0.62, 0.65, 0.68);
+                if (mat.specular) mat.specular.setScalar(0.06);
+              }
+
               if (typeof mat.roughness === 'number') {
-                mat.roughness = Math.min(Math.max(mat.roughness, 0.2), 0.85);
+                mat.roughness = Math.min(Math.max(mat.roughness, 0.3), 0.85);
               }
               if (typeof mat.metalness === 'number') {
-                mat.metalness = Math.min(Math.max(mat.metalness, 0.05), 0.8);
+                mat.metalness = Math.min(Math.max(mat.metalness, 0.05), 0.7);
               }
-              // Ensure thin SketchUp surfaces render properly from both sides
-              mat.side = THREE.DoubleSide;
-              if (mat.transparent || mat.opacity < 1) {
+
+              // Crystal clear glass walls & roof
+              if (matName.includes('glass') || mat.transparent || mat.opacity < 1) {
                 isTransparentMesh = true;
                 mat.transparent = true;
+                mat.opacity = 0.22;
                 mat.depthWrite = false;
               }
+
+              // Ensure thin surfaces render properly from both sides
+              mat.side = THREE.DoubleSide;
               mat.needsUpdate = true;
             }
           });
@@ -183,7 +203,8 @@
         }
       });
 
-      // Compute Initial Bounding Box & Normalize Model Scale
+      // Update world matrices and normalize Model Scale
+      modelGroup.updateMatrixWorld(true);
       const rawBox = new THREE.Box3().setFromObject(modelGroup);
       const rawSize = rawBox.getSize(new THREE.Vector3());
       const maxDim = Math.max(rawSize.x, rawSize.y, rawSize.z);
@@ -191,6 +212,7 @@
       // Normalize greenhouse so max dimension is a clean 12 units
       const targetScale = maxDim > 0 ? (12 / maxDim) : 1;
       modelGroup.scale.set(targetScale, targetScale, targetScale);
+      modelGroup.updateMatrixWorld(true);
 
       // Recompute Bounding Box after scaling
       const box = new THREE.Box3().setFromObject(modelGroup);
@@ -201,20 +223,21 @@
       modelGroup.position.x = -center.x;
       modelGroup.position.y = -box.min.y;
       modelGroup.position.z = -center.z;
+      modelGroup.updateMatrixWorld(true);
 
       scene.add(modelGroup);
 
-      // Optimal camera angle to view the greenhouse from a dynamic 3/4 perspective
-      const targetY = size.y * 0.45;
+      // Optimal camera angle to view the greenhouse from a dynamic 3/4 perspective without clipping
+      const targetY = size.y * 0.42;
       initialTarget = { x: 0, y: targetY, z: 0 };
-      initialCameraPos = { x: 11.5, y: 6.5, z: 12.5 };
+      initialCameraPos = { x: 15.0, y: 9.0, z: 15.0 };
 
       camera.position.set(initialCameraPos.x, initialCameraPos.y, initialCameraPos.z);
       camera.lookAt(initialTarget.x, initialTarget.y, initialTarget.z);
 
       controls.target.set(initialTarget.x, initialTarget.y, initialTarget.z);
-      controls.minDistance = 3;
-      controls.maxDistance = 45;
+      controls.minDistance = 4;
+      controls.maxDistance = 50;
       controls.update();
 
       // Position phytolight inside the greenhouse upper frame
@@ -294,11 +317,11 @@
     switch (mode) {
       case 'day':
         ambientLight.color.setHex(0xffffff);
-        ambientLight.intensity = 0.9;
-        dirLight.color.setHex(0xfffaed);
-        dirLight.intensity = 1.8;
+        ambientLight.intensity = 0.45;
+        dirLight.color.setHex(0xfff6eb);
+        dirLight.intensity = 1.15;
         growLight.intensity = 0;
-        renderer.toneMappingExposure = 1.2;
+        renderer.toneMappingExposure = 0.95;
         break;
       case 'studio':
         ambientLight.color.setHex(0xf5f6fa);

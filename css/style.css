@@ -1443,6 +1443,30 @@ section {
   box-shadow: 0 0 15px rgba(59, 167, 79, 0.5);
 }
 
+/* 3D Top Mouse Guide Pill (Matching Figma Graphic Guide) */
+.toolbar-mouse-guide {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  padding: 0.35rem 0.95rem;
+}
+
+.toolbar-mouse-guide .guide-item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.85rem;
+  font-weight: 500;
+  user-select: none;
+}
+
+.toolbar-mouse-guide .mouse-icon-svg {
+  width: 17px;
+  height: 23px;
+  flex-shrink: 0;
+}
+
 /* 3D Bottom Controls Guide Bar (Matching Figma Design SVG) */
 .model-controls-guide {
   margin-top: 1.75rem;
@@ -1740,5 +1764,12 @@ section {
     top: 0.75rem;
     left: 0.75rem;
     right: 0.75rem;
+  }
+  .toolbar-mouse-guide {
+    gap: 0.75rem;
+    padding: 0.3rem 0.65rem;
+  }
+  .toolbar-mouse-guide .guide-item span {
+    display: none;
   }
 }
