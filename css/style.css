@@ -787,7 +787,7 @@ section {
 .gallery-showcase {
   position: relative;
   width: 100%;
-  max-width: 1440px;
+  max-width: 1100px;
   margin: 0 auto;
   min-height: 600px;
   display: flex;
@@ -799,7 +799,7 @@ section {
 .gallery-stage {
   position: relative;
   width: 100%;
-  max-width: 1285px;
+  max-width: 1100px;
   height: 650px;
   margin: 0 auto;
   display: flex;
@@ -1479,11 +1479,33 @@ section {
   right: 1.5rem;
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   z-index: 20;
   pointer-events: none;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+
+.toolbar-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.toolbar-subrow {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+.toolbar-right-col {
+  display: flex;
+  align-items: flex-start;
+  pointer-events: none;
 }
 
 .toolbar-group {
