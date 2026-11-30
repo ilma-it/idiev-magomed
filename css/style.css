@@ -657,7 +657,17 @@ section {
 
 .video-control-btn:hover {
   color: var(--accent-green-bright);
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
+  transform: scale(1.08);
+}
+
+.video-control-btn svg {
+  display: block;
+  transition: transform var(--transition-fast), filter var(--transition-fast);
+}
+
+.video-control-btn:hover svg {
+  filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.6));
 }
 
 .video-time {
