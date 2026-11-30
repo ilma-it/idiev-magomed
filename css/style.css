@@ -670,6 +670,19 @@ section {
   filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.6));
 }
 
+.video-skip-btn {
+  padding: 0.25rem;
+}
+
+.video-skip-btn svg {
+  width: 28px;
+  height: 28px;
+}
+
+.video-skip-btn:hover {
+  transform: scale(1.12);
+}
+
 .video-time {
   font-size: 0.875rem;
   font-weight: 500;
