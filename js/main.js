@@ -355,6 +355,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const timeDisplay = document.getElementById('video-time');
   const volumeSlider = document.getElementById('video-volume');
   const muteBtn = document.getElementById('video-mute-btn');
+  const rewind10Btn = document.getElementById('video-rewind-10');
+  const forward10Btn = document.getElementById('video-forward-10');
   const fullscreenVideoBtn = document.getElementById('video-fullscreen-btn');
 
   let controlsHideTimeout = null;
@@ -427,6 +429,25 @@ document.addEventListener('DOMContentLoaded', function () {
       video.muted = !video.muted;
       updateVolumeIcon();
     });
+
+    // Rewind / Forward 10 seconds
+    if (rewind10Btn) {
+      rewind10Btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!video) return;
+        video.currentTime = Math.max(0, video.currentTime - 10);
+        resetControlsTimeout();
+      });
+    }
+
+    if (forward10Btn) {
+      forward10Btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!video) return;
+        video.currentTime = Math.min(video.duration || Infinity, video.currentTime + 10);
+        resetControlsTimeout();
+      });
+    }
 
     // Fullscreen
     fullscreenVideoBtn.addEventListener('click', () => {

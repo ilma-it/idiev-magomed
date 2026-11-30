@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=2.5" />
+  <link rel="stylesheet" href="css/style.css?v=2.6" />
 </head>
 <body>
 
@@ -114,6 +114,22 @@
                   </div>
 
                   <span class="video-time" id="video-time">00:00 / 00:00</span>
+
+                  <button class="video-control-btn" id="video-rewind-10" title="Перемотка назад на 10 сек" aria-label="Перемотка назад на 10 секунд">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 4a8 8 0 1 0 7.8 6.2"></path>
+                      <polyline points="12 1 12 5 8 5"></polyline>
+                      <text x="12" y="15.5" font-size="7.5" font-family="system-ui, sans-serif" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">10</text>
+                    </svg>
+                  </button>
+
+                  <button class="video-control-btn" id="video-forward-10" title="Перемотка вперед на 10 сек" aria-label="Перемотка вперед на 10 секунд">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 4a8 8 0 1 1-7.8 6.2"></path>
+                      <polyline points="12 1 12 5 16 5"></polyline>
+                      <text x="12" y="15.5" font-size="7.5" font-family="system-ui, sans-serif" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">10</text>
+                    </svg>
+                  </button>
                 </div>
 
                 <div class="video-controls-right">
@@ -166,13 +182,13 @@
           <!-- Rendered dynamically by main.js -->
         </div>
 
-        <button class="gallery-nav-btn gallery-nav-prev" id="gallery-prev-btn" title="Предыдущее фото" aria-label="Предыдущее фото" style="position: absolute; left: 2rem; top: 50%; transform: translateY(-50%); z-index: 9999; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(15, 25, 18, 0.88); border: 1.5px solid rgba(255, 255, 255, 0.45); color: #ffffff; cursor: pointer; box-shadow: 0 10px 35px rgba(0, 0, 0, 0.75), 0 0 20px rgba(59, 167, 79, 0.35);">
+        <button class="gallery-nav-btn gallery-nav-prev" id="gallery-prev-btn" title="Предыдущее фото" aria-label="Предыдущее фото" style="position: absolute; left: 2rem; top: 50%; transform: translateY(-50%); z-index: 9999; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(14, 24, 18, 0.45); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1.5px solid rgba(255, 255, 255, 0.3); color: #ffffff; cursor: pointer; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
         </button>
 
-        <button class="gallery-nav-btn gallery-nav-next" id="gallery-next-btn" title="Следующее фото" aria-label="Следующее фото" style="position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); z-index: 9999; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(15, 25, 18, 0.88); border: 1.5px solid rgba(255, 255, 255, 0.45); color: #ffffff; cursor: pointer; box-shadow: 0 10px 35px rgba(0, 0, 0, 0.75), 0 0 20px rgba(59, 167, 79, 0.35);">
+        <button class="gallery-nav-btn gallery-nav-next" id="gallery-next-btn" title="Следующее фото" aria-label="Следующее фото" style="position: absolute; right: 2rem; top: 50%; transform: translateY(-50%); z-index: 9999; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(14, 24, 18, 0.45); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1.5px solid rgba(255, 255, 255, 0.3); color: #ffffff; cursor: pointer; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.2);">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
@@ -499,7 +515,7 @@
   <script src="js/MTLLoader.js"></script>
   <script src="js/OBJLoader.js"></script>
   <script src="js/GLTFLoader.js"></script>
-  <script src="js/model-viewer-custom.js?v=2.5"></script>
-  <script src="js/main.js?v=2.5"></script>
+  <script src="js/model-viewer-custom.js?v=2.6"></script>
+  <script src="js/main.js?v=2.6"></script>
 </body>
 </html>
