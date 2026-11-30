@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=2.4" />
+  <link rel="stylesheet" href="css/style.css?v=2.5" />
 </head>
 <body>
 
@@ -447,22 +447,22 @@
       </svg>
     </button>
 
-    <button class="lightbox-nav-btn lightbox-prev" id="lightbox-prev" title="Предыдущее">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 18 9 12 15 6"></polyline>
-      </svg>
-    </button>
+    <div class="lightbox-content" id="lightbox-content">
+      <button class="lightbox-nav-btn lightbox-prev" id="lightbox-prev" title="Предыдущее фото" aria-label="Предыдущее фото">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
 
-    <div class="lightbox-content">
       <img src="" alt="Фотография" class="lightbox-img" id="lightbox-img" />
       <div class="lightbox-caption" id="lightbox-caption"></div>
-    </div>
 
-    <button class="lightbox-nav-btn lightbox-next" id="lightbox-next" title="Следующее">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="9 18 15 12 9 6"></polyline>
-      </svg>
-    </button>
+      <button class="lightbox-nav-btn lightbox-next" id="lightbox-next" title="Следующее фото" aria-label="Следующее фото">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
   </div>
 
   <!-- Site Footer -->
@@ -499,7 +499,7 @@
   <script src="js/MTLLoader.js"></script>
   <script src="js/OBJLoader.js"></script>
   <script src="js/GLTFLoader.js"></script>
-  <script src="js/model-viewer-custom.js?v=2.4"></script>
-  <script src="js/main.js?v=2.4"></script>
+  <script src="js/model-viewer-custom.js?v=2.5"></script>
+  <script src="js/main.js?v=2.5"></script>
 </body>
 </html>

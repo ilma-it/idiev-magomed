@@ -301,14 +301,16 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
   if (lightboxPrev) {
-    lightboxPrev.addEventListener('click', () => {
+    lightboxPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
       const items = galleryData[currentCategory];
       lightboxIndex = (lightboxIndex - 1 + items.length) % items.length;
       updateLightbox();
     });
   }
   if (lightboxNext) {
-    lightboxNext.addEventListener('click', () => {
+    lightboxNext.addEventListener('click', (e) => {
+      e.stopPropagation();
       const items = galleryData[currentCategory];
       lightboxIndex = (lightboxIndex + 1) % items.length;
       updateLightbox();
