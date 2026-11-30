@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=2.6" />
+  <link rel="stylesheet" href="css/style.css?v=2.7" />
 </head>
 <body>
 
@@ -115,19 +115,19 @@
 
                   <span class="video-time" id="video-time">00:00 / 00:00</span>
 
-                  <button class="video-control-btn" id="video-rewind-10" title="Перемотка назад на 10 сек" aria-label="Перемотка назад на 10 секунд">
+                  <button class="video-control-btn" id="video-rewind-5" title="Назад на 5 сек" aria-label="Перемотка назад на 5 секунд">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 4a8 8 0 1 0 7.8 6.2"></path>
-                      <polyline points="12 1 12 5 8 5"></polyline>
-                      <text x="12" y="15.5" font-size="7.5" font-family="system-ui, sans-serif" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">10</text>
+                      <path d="M11.5 4.5 A 7.5 7.5 0 1 0 19.5 12"></path>
+                      <polyline points="13 1.5 9 4.5 13 7.5"></polyline>
+                      <text x="12" y="15.2" font-size="7.5" font-family="system-ui, sans-serif" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">5</text>
                     </svg>
                   </button>
 
-                  <button class="video-control-btn" id="video-forward-10" title="Перемотка вперед на 10 сек" aria-label="Перемотка вперед на 10 секунд">
+                  <button class="video-control-btn" id="video-forward-5" title="Вперед на 5 сек" aria-label="Перемотка вперед на 5 секунд">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 4a8 8 0 1 1-7.8 6.2"></path>
-                      <polyline points="12 1 12 5 16 5"></polyline>
-                      <text x="12" y="15.5" font-size="7.5" font-family="system-ui, sans-serif" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">10</text>
+                      <path d="M12.5 4.5 A 7.5 7.5 0 1 1 4.5 12"></path>
+                      <polyline points="11 1.5 15 4.5 11 7.5"></polyline>
+                      <text x="12" y="15.2" font-size="7.5" font-family="system-ui, sans-serif" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">5</text>
                     </svg>
                   </button>
                 </div>
@@ -343,8 +343,8 @@
           <p class="model-closed-desc">
             Исследуйте конструкцию теплицы, автоматизированные стеллажи, роботизированные манипуляторы и внутреннее оснащение в 3D-пространстве
           </p>
-          <button class="btn btn-primary btn-open-3d" id="btn-open-3d">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <button class="btn-open-3d" id="btn-open-3d" style="background: rgba(14, 28, 19, 0.45); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1.5px solid rgba(74, 222, 128, 0.45); border-radius: 9999px; color: #ffffff; cursor: pointer; box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(59, 167, 79, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="5 3 19 12 5 21 5 3"></polygon>
             </svg>
             <span>Открыть 3D модель</span>
@@ -515,7 +515,7 @@
   <script src="js/MTLLoader.js"></script>
   <script src="js/OBJLoader.js"></script>
   <script src="js/GLTFLoader.js"></script>
-  <script src="js/model-viewer-custom.js?v=2.6"></script>
-  <script src="js/main.js?v=2.6"></script>
+  <script src="js/model-viewer-custom.js?v=2.7"></script>
+  <script src="js/main.js?v=2.7"></script>
 </body>
 </html>

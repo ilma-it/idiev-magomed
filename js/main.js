@@ -355,8 +355,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const timeDisplay = document.getElementById('video-time');
   const volumeSlider = document.getElementById('video-volume');
   const muteBtn = document.getElementById('video-mute-btn');
-  const rewind10Btn = document.getElementById('video-rewind-10');
-  const forward10Btn = document.getElementById('video-forward-10');
+  const rewind5Btn = document.getElementById('video-rewind-5') || document.getElementById('video-rewind-10');
+  const forward5Btn = document.getElementById('video-forward-5') || document.getElementById('video-forward-10');
   const fullscreenVideoBtn = document.getElementById('video-fullscreen-btn');
 
   let controlsHideTimeout = null;
@@ -430,21 +430,21 @@ document.addEventListener('DOMContentLoaded', function () {
       updateVolumeIcon();
     });
 
-    // Rewind / Forward 10 seconds
-    if (rewind10Btn) {
-      rewind10Btn.addEventListener('click', (e) => {
+    // Rewind / Forward 5 seconds
+    if (rewind5Btn) {
+      rewind5Btn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (!video) return;
-        video.currentTime = Math.max(0, video.currentTime - 10);
+        video.currentTime = Math.max(0, video.currentTime - 5);
         resetControlsTimeout();
       });
     }
 
-    if (forward10Btn) {
-      forward10Btn.addEventListener('click', (e) => {
+    if (forward5Btn) {
+      forward5Btn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (!video) return;
-        video.currentTime = Math.min(video.duration || Infinity, video.currentTime + 10);
+        video.currentTime = Math.min(video.duration || Infinity, video.currentTime + 5);
         resetControlsTimeout();
       });
     }
